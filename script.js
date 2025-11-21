@@ -39,10 +39,10 @@ window.addEventListener('scroll', () => {
     
     if (currentScroll > 100) {
         navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.7)';
-        navbar.style.background = 'rgba(10, 15, 6, 0.95)';
+        navbar.style.background = 'rgba(15, 23, 42, 0.98)';
     } else {
         navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.5)';
-        navbar.style.background = 'rgba(10, 15, 6, 0.9)';
+        navbar.style.background = 'rgba(15, 23, 42, 0.95)';
     }
     
     lastScroll = currentScroll;
@@ -90,7 +90,7 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe elements for animation
 document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.skill-item, .timeline-item, .education-item, .contact-item, .language-item, .cert-item, .stat-item');
+    const animateElements = document.querySelectorAll('.skill-item, .timeline-item, .education-item, .contact-item, .language-item, .cert-item, .stat-item, .project-item');
     
     animateElements.forEach((el, index) => {
         el.style.opacity = '0';
@@ -165,15 +165,15 @@ scrollTopBtn.style.cssText = `
     width: 55px;
     height: 55px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #5a9c3a, #4a7c2a);
-    color: #0a0f06;
-    border: 2px solid #3d6b1f;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #0f172a;
+    border: 2px solid #2563eb;
     cursor: pointer;
     display: none;
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
-    box-shadow: 0 4px 20px rgba(90, 156, 58, 0.4);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
     transition: all 0.3s ease;
     z-index: 999;
 `;
@@ -187,12 +187,12 @@ scrollTopBtn.addEventListener('click', () => {
 
 scrollTopBtn.addEventListener('mouseenter', () => {
     scrollTopBtn.style.transform = 'scale(1.15) translateY(-3px)';
-    scrollTopBtn.style.boxShadow = '0 6px 25px rgba(90, 156, 58, 0.6)';
+    scrollTopBtn.style.boxShadow = '0 6px 25px rgba(37, 99, 235, 0.6)';
 });
 
 scrollTopBtn.addEventListener('mouseleave', () => {
     scrollTopBtn.style.transform = 'scale(1)';
-    scrollTopBtn.style.boxShadow = '0 4px 20px rgba(90, 156, 58, 0.4)';
+    scrollTopBtn.style.boxShadow = '0 4px 20px rgba(37, 99, 235, 0.4)';
 });
 
 document.body.appendChild(scrollTopBtn);
