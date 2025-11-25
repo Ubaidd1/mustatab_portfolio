@@ -36,7 +36,7 @@ const navbar = document.querySelector('.navbar');
 
 window.addEventListener('scroll', () => {
     const currentScroll = window.pageYOffset;
-    
+
     if (currentScroll > 100) {
         navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.7)';
         navbar.style.background = 'rgba(15, 23, 42, 0.98)';
@@ -44,7 +44,7 @@ window.addEventListener('scroll', () => {
         navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.5)';
         navbar.style.background = 'rgba(15, 23, 42, 0.95)';
     }
-    
+
     lastScroll = currentScroll;
 });
 
@@ -90,15 +90,15 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe elements for animation
 document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.skill-item, .timeline-item, .education-item, .contact-item, .language-item, .cert-item, .stat-item, .project-item');
-    
+    const animateElements = document.querySelectorAll('.skill-item, .timeline-item, .education-item, .contact-item, .language-item, .cert-item, .stat-item, .project-item, .bento-item, .process-step, .service-card, .testimonial-card');
+
     animateElements.forEach((el, index) => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = `opacity 0.8s ease ${index * 0.1}s, transform 0.8s ease ${index * 0.1}s`;
         observer.observe(el);
     });
-    
+
     // Animate hero stats
     const stats = document.querySelectorAll('.stat-number');
     stats.forEach(stat => {
@@ -205,3 +205,57 @@ window.addEventListener('scroll', () => {
     }
 });
 
+// Typing Animation
+const typingText = document.querySelector('.typing-text');
+const phrases = ['System Support Engineer', 'Network Administrator', 'Cloud Specialist', 'IT Consultant'];
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+let typeSpeed = 100;
+
+function type() {
+    const currentPhrase = phrases[phraseIndex];
+
+    if (isDeleting) {
+        typingText.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+        typeSpeed = 50;
+    } else {
+        typingText.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+        typeSpeed = 100;
+    }
+
+    if (!isDeleting && charIndex === currentPhrase.length) {
+        isDeleting = true;
+        typeSpeed = 2000; // Pause at end
+    } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeSpeed = 500; // Pause before new phrase
+    }
+
+    setTimeout(type, typeSpeed);
+}
+
+// Start typing animation if element exists
+if (typingText) {
+    setTimeout(type, 1000);
+}
+
+// FAQ Accordion
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+        // Close other items
+        faqItems.forEach(otherItem => {
+            if (otherItem !== item) {
+                otherItem.classList.remove('active');
+            }
+        });
+        // Toggle current item
+        item.classList.toggle('active');
+    });
+});
