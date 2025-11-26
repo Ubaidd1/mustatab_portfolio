@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     animateElements.forEach((el, index) => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
-        el.style.transition = `opacity 0.8s ease ${index * 0.1}s, transform 0.8s ease ${index * 0.1}s`;
+        el.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
         observer.observe(el);
     });
 
@@ -211,7 +211,7 @@ const phrases = ['System Support Engineer', 'Network Administrator', 'Cloud Spec
 let phraseIndex = 0;
 let charIndex = 0;
 let isDeleting = false;
-let typeSpeed = 100;
+let typeSpeed = 50;
 
 function type() {
     const currentPhrase = phrases[phraseIndex];
@@ -219,20 +219,20 @@ function type() {
     if (isDeleting) {
         typingText.textContent = currentPhrase.substring(0, charIndex - 1);
         charIndex--;
-        typeSpeed = 50;
+        typeSpeed = 30;
     } else {
         typingText.textContent = currentPhrase.substring(0, charIndex + 1);
         charIndex++;
-        typeSpeed = 100;
+        typeSpeed = 50;
     }
 
     if (!isDeleting && charIndex === currentPhrase.length) {
         isDeleting = true;
-        typeSpeed = 2000; // Pause at end
+        typeSpeed = 1500; // Pause at end
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
         phraseIndex = (phraseIndex + 1) % phrases.length;
-        typeSpeed = 500; // Pause before new phrase
+        typeSpeed = 300; // Pause before new phrase
     }
 
     setTimeout(type, typeSpeed);
