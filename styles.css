@@ -1874,3 +1874,35 @@ section:nth-child(even) {
         font-size: 1.8rem;
     }
 }
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-blue-dark), var(--accent-indigo));
+    color: #0d4371;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: #000000;
+}
+
+.cta-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    color: rgba(0, 0, 0, 0.9);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
